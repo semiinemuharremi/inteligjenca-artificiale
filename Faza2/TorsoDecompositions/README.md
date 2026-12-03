@@ -81,6 +81,8 @@ Score-i i ESA-s (−hypervolume, pika referuese (n, n)) i 20 zgjidhjeve pas çdo
 | 4. Simulated Annealing | −1 824 360 | −1 634 649 | −5 473 296 |
 | **5. Finale** (bashkimi, me 22 seed të min-fill) | **−1 824 360** | **−1 640 309** | **−5 473 582** |
 
+**Verifikimi:** këto score janë konfirmuar me **kodin zyrtar të vlerësimit të ESA-s** (folderi [`vleresimi_esa/`](vleresimi_esa/), ekzekutohet edhe në Kaggle), i cili jep saktësisht të njëjtat numra.
+
 **Krahasimi me leaderboard-in zyrtar të ESA-s** (gjendja më 3 dhjetor 2026):
 
 | Grafi | Score-i ynë | Vendi i përafërt | Më i miri në leaderboard |
@@ -150,11 +152,12 @@ TorsoDecompositions/
 ├── peeling.py               peeling i pengesës (ndërtimi i frontit)
 ├── simulated_annealing.py   Simulated Annealing
 ├── main.py                  pipeline-i me 5 faza, grafikët, CSV, submission
+├── vleresimi_esa/           skripti që shkarkon kodin zyrtar të ESA-s dhe vlerëson zgjidhjet tona
 └── results/                 rezultatet finale
 ```
 
 ## 8. Kufizimet
 
-- Score-i llogaritet si në kodin zyrtar të ESA-s, por vendet në leaderboard janë të përafërta: zgjidhjet nuk janë ngarkuar në platformë. Për score-in zyrtar duhen ngarkuar skedarët `results/submission_*.json`.
+- Score-et janë verifikuar me kodin zyrtar të ESA-s (`vleresimi_esa/`). Vendet në leaderboard janë të përafërta, sepse zgjidhjet nuk u ngarkuan në platformë.
 - Për `easy` dhe `medium` nuk dimë optimumin. 19 dhe 261 janë kufij të sipërm (*upper bounds*) të gjetur nga ne. Për `hard`, 499 për torson e plotë është optimal.
 - Rezultati 261 i `medium` u gjet me 22 seed të min-fill (`--seeds_minfill 22`). Me parametrat standardë `main.py` arrin 266, kurse faza 5 e ruan 261.
