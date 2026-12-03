@@ -42,7 +42,7 @@ H1 dhe H2 janë të shpejta, por japin zgjidhje jo optimale (✗). HA është gj
 - **CSP:** 81 variabla, domen {1…9}, AllDifferent (rreshta, kolona, blloqe, kafaze) dhe kufizimet e shumës.
 
 | Enigma | Backtracking | Forward Checking |
-|---|---|---|---|
+|:---|---:|---:|
 | sudoku.com Easy (me shifra të dhëna) | 82 nyje | 52 nyje |
 | sudoku.com, pa shifra të dhëna | 1 231 875 nyje | 814 038 nyje |
 | E lehtë | 14 997 nyje | 23 380 nyje |
