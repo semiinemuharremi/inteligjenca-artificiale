@@ -1,0 +1,43 @@
+{
+ "pershkrimi": "Killer Sudoku (veshtire), kafaze deri ne 6 qeliza, zgjidhje unike (gjeneruar, seed=33)",
+ "harta": [
+  "vuuAmddpf",
+  "vqqqmrrpf",
+  "vcqjmmrpf",
+  "vcjjmziif",
+  "vcxxxhkio",
+  "aexbbkkoo",
+  "aaxxbwooo",
+  "ggtybwnnn",
+  "ggtttwlns"
+ ],
+ "shumat": {
+  "a": 18,
+  "b": 20,
+  "c": 14,
+  "d": 8,
+  "e": 4,
+  "f": 17,
+  "g": 14,
+  "h": 7,
+  "i": 9,
+  "j": 17,
+  "k": 17,
+  "l": 9,
+  "m": 27,
+  "n": 19,
+  "o": 31,
+  "p": 24,
+  "q": 19,
+  "r": 11,
+  "s": 5,
+  "t": 13,
+  "u": 9,
+  "v": 30,
+  "w": 19,
+  "x": 29,
+  "y": 9,
+  "z": 1,
+  "A": 5
+ }
+}

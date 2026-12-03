@@ -1,0 +1,122 @@
+{
+ "T1": {
+  "karrigia_1": "M1",
+  "karrigia_2": "M5",
+  "karrigia_3": "M20",
+  "karrigia_4": "M32",
+  "karrigia_5": "M37",
+  "karrigia_6": "M44",
+  "karrigia_7": "M45",
+  "karrigia_8": "M56",
+  "karrigia_9": "M72",
+  "karrigia_10": "M85"
+ },
+ "T2": {
+  "karrigia_1": "M12",
+  "karrigia_2": "M30",
+  "karrigia_3": "M40",
+  "karrigia_4": "M62",
+  "karrigia_5": "M73",
+  "karrigia_6": "M75",
+  "karrigia_7": "M81",
+  "karrigia_8": "M82",
+  "karrigia_9": "M83",
+  "karrigia_10": "M94"
+ },
+ "T3": {
+  "karrigia_1": "M2",
+  "karrigia_2": "M19",
+  "karrigia_3": "M27",
+  "karrigia_4": "M35",
+  "karrigia_5": "M60",
+  "karrigia_6": "M66",
+  "karrigia_7": "M68",
+  "karrigia_8": "M92",
+  "karrigia_9": "M96",
+  "karrigia_10": "M98"
+ },
+ "T4": {
+  "karrigia_1": "M4",
+  "karrigia_2": "M7",
+  "karrigia_3": "M9",
+  "karrigia_4": "M23",
+  "karrigia_5": "M50",
+  "karrigia_6": "M51",
+  "karrigia_7": "M52",
+  "karrigia_8": "M53",
+  "karrigia_9": "M77",
+  "karrigia_10": "M84"
+ },
+ "T5": {
+  "karrigia_1": "M8",
+  "karrigia_2": "M16",
+  "karrigia_3": "M17",
+  "karrigia_4": "M25",
+  "karrigia_5": "M31",
+  "karrigia_6": "M36",
+  "karrigia_7": "M43",
+  "karrigia_8": "M54",
+  "karrigia_9": "M78",
+  "karrigia_10": "M90"
+ },
+ "T6": {
+  "karrigia_1": "M3",
+  "karrigia_2": "M6",
+  "karrigia_3": "M18",
+  "karrigia_4": "M28",
+  "karrigia_5": "M46",
+  "karrigia_6": "M61",
+  "karrigia_7": "M65",
+  "karrigia_8": "M74",
+  "karrigia_9": "M87",
+  "karrigia_10": "M95"
+ },
+ "T7": {
+  "karrigia_1": "M10",
+  "karrigia_2": "M11",
+  "karrigia_3": "M33",
+  "karrigia_4": "M48",
+  "karrigia_5": "M49",
+  "karrigia_6": "M71",
+  "karrigia_7": "M76",
+  "karrigia_8": "M79",
+  "karrigia_9": "M80",
+  "karrigia_10": "M97"
+ },
+ "T8": {
+  "karrigia_1": "M26",
+  "karrigia_2": "M29",
+  "karrigia_3": "M34",
+  "karrigia_4": "M38",
+  "karrigia_5": "M41",
+  "karrigia_6": "M47",
+  "karrigia_7": "M57",
+  "karrigia_8": "M58",
+  "karrigia_9": "M63",
+  "karrigia_10": "M89"
+ },
+ "T9": {
+  "karrigia_1": "M13",
+  "karrigia_2": "M14",
+  "karrigia_3": "M21",
+  "karrigia_4": "M24",
+  "karrigia_5": "M39",
+  "karrigia_6": "M42",
+  "karrigia_7": "M55",
+  "karrigia_8": "M59",
+  "karrigia_9": "M67",
+  "karrigia_10": "M100"
+ },
+ "T10": {
+  "karrigia_1": "M15",
+  "karrigia_2": "M22",
+  "karrigia_3": "M64",
+  "karrigia_4": "M69",
+  "karrigia_5": "M70",
+  "karrigia_6": "M86",
+  "karrigia_7": "M88",
+  "karrigia_8": "M91",
+  "karrigia_9": "M93",
+  "karrigia_10": "M99"
+ }
+}

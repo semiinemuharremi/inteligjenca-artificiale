@@ -1,0 +1,18 @@
+instanca,faza,hypervolume_20,width_torso_e_plote,koha_s
+easy,0. Hill Climbing (nga e rastesishmja),633475,39,6.0
+easy,1. Greedy (min-degree / min-fill),654828,19,0.2
+easy,2. Peeling i pengeses,662752,19,5.8
+easy,3. Min-fill brenda torsos,662752,19,1.3
+easy,4. Simulated Annealing (20 pikat),662768,19,17.2
+easy,5. Bashkimi me ekzekutimet e meparshme,662768,19,0.0
+medium,0. Hill Climbing (nga e rastesishmja),122591,501,6.2
+medium,1. Greedy (min-degree / min-fill),352330,275,14.5
+medium,2. Peeling i pengeses,374279,270,82.1
+medium,3. Min-fill brenda torsos,378347,266,96.3
+medium,4. Simulated Annealing (20 pikat),378554,266,19.2
+medium,5. Bashkimi me ekzekutimet e meparshme,384007,261,0.1
+hard,0. Hill Climbing (nga e rastesishmja),122322,501,14.8
+hard,1. Greedy (min-degree / min-fill),125918,499,0.7
+hard,2. Peeling i pengeses,792467,499,70.1
+hard,4. Simulated Annealing (20 pikat),804063,499,47.3
+hard,5. Bashkimi me ekzekutimet e meparshme,804063,499,1.1
