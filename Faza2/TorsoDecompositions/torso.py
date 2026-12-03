@@ -12,10 +12,17 @@ Rregulla zyrtare (README e ESA):
   Brinja {u,v} orientohet u -> v nese u del para v ne permutacion.
   Kalojme permutacionin nga e majta ne te djathte: per cdo kulm u,
   te gjithe fqinjet e tij "dales" (me vone ne liste) lidhen me njeri-tjetrin.
-  ESA e llogarit width-in deri ne 500; cdo gje me e madhe numerohet si 501.
+
+Vleresimi zyrtar i ESA-s (kodi i publikuar ne platformen Optimise,
+spoc-3-torso-decompositions-*-graph.py):
+  - fitness(x) = [width, t]  (te dy minimizohen)
+  - nese NDONJE kulm i permutacionit (edhe jashte torsos) ka shkalle > 500,
+    width = 501
+  - score = -hypervolume(pikat [width, t], pika referuese (n, n))
+    pra score me negativ = me mire
 """
 
-WIDTH_LIMIT = 501  # ESA: cdo width > 500 vleresohet si 501
+WIDTH_LIMIT = 501  # ESA: nese ndonje shkalle > 500, width = 501
 
 
 def lexo_grafin(path):
@@ -77,13 +84,16 @@ def shkallet_dalese(fqinjet, permutacioni):
 
 def width_per_cdo_t(out_deg):
     """Nje permutacion jep width-in per TE GJITHA vlerat e t njekohesisht:
-    width(t) = max(out_deg[t:]).  Kthen listen w ku w[t] = width per pragun t."""
+    width(t) = max(out_deg[t:]).  Kthen listen w ku w[t] = width per pragun t.
+    Si te ESA: nese ndonje shkalle ne GJITHE permutacionin kalon 500, width = 501."""
     n = len(out_deg)
+    if max(out_deg) > WIDTH_LIMIT - 1:
+        return [WIDTH_LIMIT] * n
     w = [0] * n
     m = 0
     for i in range(n - 1, -1, -1):
         m = max(m, out_deg[i])
-        w[i] = min(m, WIDTH_LIMIT)
+        w[i] = m
     return w
 
 
@@ -91,8 +101,7 @@ def vlereso(fqinjet, permutacioni, t):
     """Kthen (size, width) per zgjidhjen (permutacioni, t)."""
     out_deg = shkallet_dalese(fqinjet, permutacioni)
     n = len(permutacioni)
-    width = min(max(out_deg[t:]), WIDTH_LIMIT)
-    return n - t, width
+    return n - t, width_per_cdo_t(out_deg)[t]
 
 
 def fronti_pareto(pikat):
@@ -109,10 +118,9 @@ def fronti_pareto(pikat):
 
 
 def hypervolume(fronti, n):
-    """Hypervolume 2D (te dy objektivat minimizohen: t dhe width).
-    Pika referuese: (n, 501). Sa me i madh, aq me mire.
-    Shenim: ky eshte llogaritja jone; ESA mund te perdore normalizim tjeter."""
-    ref_t, ref_w = n, WIDTH_LIMIT
+    """Hypervolume 2D si te ESA (te dy objektivat minimizohen: t dhe width).
+    Pika referuese: (n, n). Sa me i madh, aq me mire.  Score i ESA-s = -hypervolume."""
+    ref_t, ref_w = n, n
     pikat = sorted((p[0], p[1]) for p in fronti)
     hv = 0.0
     prev_w = ref_w
@@ -124,14 +132,19 @@ def hypervolume(fronti, n):
     return hv
 
 
-def zgjidh_20_pikat(fronti, k=20):
+def score_esa(fronti, n):
+    """Score-i qe shfaq platforma e ESA-s: -hypervolume (sa me negativ, aq me mire)."""
+    return -hypervolume(fronti, n)
+
+
+def zgjidh_20_pikat(fronti, k=20, n=None):
     """ESA lejon te shumten 20 zgjidhje. Nese fronti ka me shume pika,
-    zgjedhim ne menyre lakmitare ato qe japin hypervolume me te madh."""
+    zgjedhim ne menyre lakmitare ato qe japin hypervolume (zyrtar) me te madh."""
     if len(fronti) <= k:
         return fronti
     zgjedhura = []
     mbetura = list(fronti)
-    n_ref = max(p[0] for p in fronti) + 1
+    n_ref = n if n is not None else max(p[0] for p in fronti) + 1
     while len(zgjedhura) < k:
         best = max(mbetura, key=lambda p: hypervolume(zgjedhura + [p], n_ref))
         zgjedhura.append(best)

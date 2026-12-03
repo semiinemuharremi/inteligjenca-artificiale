@@ -55,11 +55,13 @@ Përfshihet një enigmë reale nga sudoku.com (e transkriptuar nga screenshot) d
 - **Pipeline-i me 5 faza:** Hill Climbing (baseline), Greedy (min-degree / min-fill), Peeling i pengesës (nxjerr jashtë torsos kulmet simplicial të klikave), min-fill brenda torsos, Simulated Annealing. Në fund zgjidhen 20 zgjidhjet me hypervolume maksimal.
 - **Vlerësues me bitset:** deri në 190× më i shpejtë.
 
-| Grafi | Hill Climbing | Greedy | **Finale** | Width i torsos së plotë |
-|---|---|---|---|---|
-| easy | 633 475 | 654 828 | **662 768** | 39 → **19** |
-| medium | 122 591 | 352 330 | **384 007** | 501 → **261** |
-| hard | 122 322 | 125 918 | **804 063** (6.6×) | 501 → **499** (optimale) |
+Score-i i ESA-s (−hypervolume me pikë referuese (n, n), sipas kodit zyrtar të vlerësimit; sa më negativ, aq më mirë):
+
+| Grafi | Hill Climbing | Greedy | **Finale** | Vendi në leaderboard-in e ESA-s | Width i torsos së plotë |
+|---|---|---|---|---|---|
+| easy | −1 795 067 | −1 816 420 | **−1 824 360** | rreth i 7-ti nga 14 | 39 → **19** |
+| medium | −1 256 302 | −1 608 572 | **−1 640 309** | rreth i 8-ti nga 10 | 501 → **261** |
+| hard | −4 670 050 | −4 793 112 | **−5 473 582** | **rreth i 4-ti nga 11** | 501 → **499** (optimale) |
 
 Skedarët e dorëzimit për ESA janë te `TorsoDecompositions/results/submission_*.json`.
 

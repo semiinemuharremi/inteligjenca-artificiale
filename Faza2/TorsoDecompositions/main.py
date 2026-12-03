@@ -21,7 +21,9 @@ Rezultatet ne results/:
     pareto_<inst>.png, fazat_<inst>.png, konvergjenca_<inst>.png
     zgjidhjet_<inst>.csv  (20 zgjidhjet: madhesia, width)
     submission_<inst>.json (formati i ESA-s)
-    rezultatet.csv        (hypervolume pas cdo faze)
+    rezultatet.csv        (score-i i ESA-s pas cdo faze)
+
+Score-i llogaritet si te ESA: -hypervolume i pikave [width, t] me pike referuese (n, n).
 """
 import argparse
 import csv
@@ -33,7 +35,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from torso import lexo_grafin, fronti_pareto, hypervolume, zgjidh_20_pikat
+from torso import lexo_grafin, fronti_pareto, hypervolume, zgjidh_20_pikat, width_per_cdo_t
 from hill_climbing import hill_climbing, Arkiva
 from vleresues import Vleresues
 from greedy import renditja_greedy, maskat
@@ -45,7 +47,7 @@ ID_ESA = {"easy": "small-graph", "medium": "medium-graph", "hard": "large-graph"
 
 
 def hv20(arkiva, n):
-    return hypervolume(zgjidh_20_pikat(fronti_pareto(arkiva.pikat()), 20), n)
+    return hypervolume(zgjidh_20_pikat(fronti_pareto(arkiva.pikat()), 20, n), n)
 
 
 def shkalla(pikat, n):
@@ -66,7 +68,7 @@ def zgjidh(instanca, args):
     def regjistro(emri, t0):
         hv = hv20(arkiva, n)
         fazat.append((emri, hv, arkiva.best_w[0], time.time() - t0))
-        print(f"  {emri:38s} HV(20) = {hv:>10,.0f}   width(torso e plote) = {arkiva.best_w[0]:3d}   "
+        print(f"  {emri:38s} score ESA = {-hv:>12,.0f}   width(torso e plote) = {arkiva.best_w[0]:3d}   "
               f"({time.time() - t0:.0f}s)", flush=True)
 
     def shto(perm):
@@ -124,7 +126,7 @@ def zgjidh(instanca, args):
     # ---- Faza 4: Simulated Annealing ne 20 pikat ---------------------------
     t0 = time.time()
     histori_sa = {}
-    for t, w, perm in zgjidh_20_pikat(fronti_pareto(arkiva.pikat()), 20):
+    for t, w, perm in zgjidh_20_pikat(fronti_pareto(arkiva.pikat()), 20, n):
         if n - t < 3:
             continue
         h = []
@@ -145,13 +147,13 @@ def zgjidh(instanca, args):
 
     # ---- Zgjedhja finale ----------------------------------------------------
     fronti = fronti_pareto(arkiva.pikat())
-    f20 = zgjidh_20_pikat(fronti, 20)
+    f20 = zgjidh_20_pikat(fronti, 20, n)
     hv = hypervolume(f20, n)
     # verifikim i pavarur i cdo zgjidhjeje
     for t, w, perm in f20:
         assert sorted(perm) == list(range(n))
-        assert max(Vleresues(fq, perm).shkallet()[t:]) == w
-    print(f"  -> 20 zgjidhjet finale: HV = {hv:,.0f}  (koha gjithsej {time.time() - t_start:.0f}s)")
+        assert width_per_cdo_t(Vleresues(fq, perm).shkallet())[t] == w   # si te ESA
+    print(f"  -> 20 zgjidhjet finale: score ESA = {-hv:,.0f}  (koha gjithsej {time.time() - t_start:.0f}s)")
 
     os.makedirs(out, exist_ok=True)
 
@@ -166,7 +168,7 @@ def zgjidh(instanca, args):
     plt.scatter(x, y, color="C3", zorder=3, s=18)
     plt.xlabel("Madhesia e torsos (n - t)  ->  me e madhe = me mire")
     plt.ylabel("Width  ->  me i vogel = me mire")
-    plt.title(f"Fronti Pareto - {instanca} (HV finale {hv:,.0f})")
+    plt.title(f"Fronti Pareto - {instanca} (score ESA {-hv:,.0f})")
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
@@ -179,10 +181,10 @@ def zgjidh(instanca, args):
     vlerat = [f[1] for f in fazat]
     bars = plt.bar(range(len(vlerat)), vlerat, color=["C7"] + ["C0"] * (len(vlerat) - 1))
     for b, v in zip(bars, vlerat):
-        plt.text(b.get_x() + b.get_width() / 2, v, f"{v:,.0f}", ha="center", va="bottom", fontsize=8)
+        plt.text(b.get_x() + b.get_width() / 2, v, f"{-v:,.0f}", ha="center", va="bottom", fontsize=8)
     plt.xticks(range(len(vlerat)), emrat, rotation=15, fontsize=8)
-    plt.ylabel("Hypervolume (20 zgjidhje)")
-    plt.title(f"Si rritet hypervolume me cdo faze - {instanca}")
+    plt.ylabel("Hypervolume (20 zgjidhje) = -score ESA")
+    plt.title(f"Si permiresohet score-i i ESA-s me cdo faze - {instanca} (etiketat = score)")
     plt.tight_layout()
     plt.savefig(os.path.join(out, f"fazat_{instanca}.png"), dpi=150)
     plt.close()
@@ -241,11 +243,11 @@ def main():
         ekzistuese = [r for r in ekzistuese if r[0] not in inst]
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["instanca", "faza", "hypervolume_20", "width_torso_e_plote", "koha_s"])
+        w.writerow(["instanca", "faza", "score_esa", "width_torso_e_plote", "koha_s"])
         for r in ekzistuese:
             w.writerow(r)
         for ins, emri, hv, w0, koha in rreshta:
-            w.writerow([ins, emri, round(hv), w0, round(koha, 1)])
+            w.writerow([ins, emri, -round(hv), w0, round(koha, 1)])
 
 
 if __name__ == "__main__":

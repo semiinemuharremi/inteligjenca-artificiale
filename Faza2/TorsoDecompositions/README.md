@@ -8,8 +8,9 @@ Problemi: [ESA SpOC 3 – Torso Decompositions](https://optimise.esa.int/challen
 - **Zgjidhja** është një permutacion i kulmeve `π` plus një prag `t`. Kulmet e fundit `n − t` përbëjnë **torson**.
 - Permutacioni kalohet nga e majta në të djathtë. Për çdo kulm, fqinjët e tij që vijnë më vonë lidhen me njëri-tjetrin (*fill-in*).
 - **Size** = `n − t`, që duam ta **maksimizojmë**.
-- **Width** = shkalla dalëse maksimale në torso, që duam ta **minimizojmë**. ESA e numëron çdo width > 500 si 501.
-- Dorëzohen **deri në 20 zgjidhje**. Cilësia e tyre matet me **hypervolume**: sipërfaqja që "mbulon" fronti Pareto deri te pika referuese. Ne përdorim `(t, width) = (n, 501)`. Normalizimi i saktë i ESA-s nuk publikohet, ndaj numrat tanë shërbejnë për krahasim mes metodave.
+- **Width** = shkalla dalëse maksimale në torso, që duam ta **minimizojmë**. Nëse ndonjë kulm i permutacionit (edhe jashtë torsos) ka shkallë > 500, ESA e numëron width-in si 501.
+- Dorëzohen **deri në 20 zgjidhje**. Cilësia e tyre matet me **hypervolume**: sipërfaqja që "mbulon" fronti Pareto deri te pika referuese.
+- **Score-i zyrtar i ESA-s** (sipas kodit të vlerësimit në platformën [Optimise](https://optimise.esa.int/challenge/spoc-3-torso-decompositions/p/small-graph)): `fitness = [width, t]`, pika referuese `(n, n)`, **score = −hypervolume**. Pra score më negativ = zgjidhje më e mirë. Kodi ynë e llogarit score-in saktësisht kështu.
 
 ## 2. Tri vëzhgime që e përcaktuan zgjidhjen
 
@@ -69,17 +70,24 @@ Në çdo hap:
 
 ## 4. Rezultatet
 
-Hypervolume i 20 zgjidhjeve pas çdo faze (`results/rezultatet.csv`):
+Score-i i ESA-s (−hypervolume, pika referuese (n, n)) i 20 zgjidhjeve pas çdo faze (`results/rezultatet.csv`). Sa më negativ, aq më mirë:
 
 | Faza | easy | medium | hard |
 |---|---|---|---|
-| 0. Hill Climbing (nga e rastësishmja) | 633 475 | 122 591 | 122 322 |
-| 1. Greedy (min-degree / min-fill) | 654 828 | 352 330 | 125 918 |
-| 2. Peeling i pengesës | 662 752 | 374 279 | **792 467** |
-| 3. Min-fill në torso | 662 752 | 378 347 | – |
-| 4. Simulated Annealing | 662 768 | 378 554 | **804 063** |
-| 5. Bashkimi (me 22 seed të min-fill) | **662 768** | **384 007** | **804 063** |
-| **Përmirësimi ndaj Hill Climbing** | +4.6% | **3.1×** | **6.6×** |
+| 0. Hill Climbing (nga e rastësishmja) | −1 795 067 | −1 256 302 | −4 670 050 |
+| 1. Greedy (min-degree / min-fill) | −1 816 420 | −1 608 572 | −4 793 112 |
+| 2. Peeling i pengesës | −1 824 344 | −1 630 581 | −5 461 962 |
+| 3. Min-fill në torso | −1 824 344 | −1 634 649 | – |
+| 4. Simulated Annealing | −1 824 360 | −1 634 649 | −5 473 296 |
+| **5. Finale** (bashkimi, me 22 seed të min-fill) | **−1 824 360** | **−1 640 309** | **−5 473 582** |
+
+**Krahasimi me leaderboard-in zyrtar të ESA-s** (gjendja më 3 dhjetor 2026):
+
+| Grafi | Score-i ynë | Vendi i përafërt | Më i miri në leaderboard |
+|---|---|---|---|
+| easy (`small-graph`) | −1 824 360 | i 7-ti nga 14 | −1 829 919 |
+| medium (`medium-graph`) | −1 640 309 | i 8-ti nga 10 | −1 745 122 |
+| hard (`large-graph`) | −5 473 582 | **i 4-ti nga 11** | −5 493 062 |
 
 Width-i i torsos së plotë (`t = 0`):
 
@@ -93,16 +101,16 @@ Shembuj nga 20 zgjidhjet finale (`results/zgjidhjet_*.csv`):
 
 | easy (madhësia, width) | medium | hard |
 |---|---|---|
-| (1357, **19**) | (1399, **261**) | (2367, 440) |
-| (959, 17) | (608, 259) | (2177, 358) |
-| (644, 14) | (318, 242) | (1822, 247) |
+| (1357, **19**) | (1399, **261**) | (2426, **499**) |
+| (959, 17) | (608, 259) | (2326, 399) |
+| (644, 14) | (318, 242) | (2024, 307) |
 | (426, 11) | (229, 153) | (1565, 168) |
 | (293, 8) | (142, 85) | (1091, 102) |
 | (261, **1**) | (24, 9) | (569, 61) |
 
 **Grafikët** (`results/`):
 - `pareto_<grafi>.png`: frontet e Hill Climbing, Greedy dhe zgjidhjes finale;
-- `fazat_<grafi>.png`: si rritet hypervolume me çdo fazë;
+- `fazat_<grafi>.png`: si përmirësohet score-i me çdo fazë;
 - `konvergjenca_<grafi>.png`: width-i më i mirë sipas iterimeve për HC dhe SA.
 
 **Skedarët për dorëzim në ESA:** `results/submission_easy.json`, `submission_medium.json`, `submission_hard.json` (`small-graph`, `medium-graph`, `large-graph`), secili me 20 vektorë `[p₁ … pₙ, t]`.
@@ -111,8 +119,8 @@ Shembuj nga 20 zgjidhjet finale (`results/zgjidhjet_*.csv`):
 
 1. **Hill Climbing nga e rastësishmja është i dobët.** Te `medium` dhe `hard`, width-i i çdo permutacioni të rastësishëm është > 500, kështu që objektivi është i sheshtë (501) dhe algoritmi nuk ka ku të ngjitet. Grafiku i konvergjencës është praktikisht vijë horizontale.
 2. **Zgjidhja fillestare është vendimtare.** Greedy (min-degree / min-fill) jep për sekonda atë që local search nga e rastësishmja nuk e arrin kurrë: `easy` 19 kundrejt 39.
-3. **Struktura e problemit vlen më shumë se iterimet.** Peeling e shfrytëzon faktin që kulmet simplicial mund të nxirren pa kosto. Te `hard` kjo e rrit hypervolume nga 126 mijë në 792 mijë për rreth 1 minutë.
-4. **Simulated Annealing jep përmirësime të vogla, por reale.** Te `hard` shton 11 596 HV (p.sh. torso 2 367 me width 440). Te `easy` dhe `medium` zgjidhjet greedy janë tashmë afër optimumit lokal të fqinjësisë me swap: width-i 19 dhe 261 nuk u ul më as me dhjetëra mijë iterime (30 000–60 000).
+3. **Struktura e problemit vlen më shumë se iterimet.** Peeling e shfrytëzon faktin që kulmet simplicial mund të nxirren pa kosto. Te `hard` kjo e çon score-in nga −4.79 milion në −5.46 milion për rreth 1 minutë.
+4. **Simulated Annealing jep përmirësime të vogla, por reale.** Te `hard` e përmirëson score-in me 11 334. Te `easy` dhe `medium` zgjidhjet greedy janë tashmë afër optimumit lokal të fqinjësisë me swap: width-i 19 dhe 261 nuk u ul më as me dhjetëra mijë iterime (30 000–60 000).
 5. **Mësimi kryesor:** local search funksionon mirë kur fillon nga një zgjidhje e mirë dhe kur vlerësimi është i shpejtë. Kombinimi *heuristikë konstruktive + metaheuristikë* është shumë më i fortë se secila veç e veç.
 
 ## 6. Si ekzekutohet
@@ -147,6 +155,6 @@ TorsoDecompositions/
 
 ## 8. Kufizimet
 
-- Pika referuese e hypervolume `(n, 501)` është zgjedhja jonë. ESA mund të normalizojë ndryshe, por renditja mes metodave nuk ndryshon.
+- Score-i llogaritet si në kodin zyrtar të ESA-s, por vendet në leaderboard janë të përafërta: zgjidhjet nuk janë ngarkuar në platformë. Për score-in zyrtar duhen ngarkuar skedarët `results/submission_*.json`.
 - Për `easy` dhe `medium` nuk dimë optimumin. 19 dhe 261 janë kufij të sipërm (*upper bounds*) të gjetur nga ne. Për `hard`, 499 për torson e plotë është optimal.
 - Rezultati 261 i `medium` u gjet me 22 seed të min-fill (`--seeds_minfill 22`). Me parametrat standardë `main.py` arrin 266, kurse faza 5 e ruan 261.
