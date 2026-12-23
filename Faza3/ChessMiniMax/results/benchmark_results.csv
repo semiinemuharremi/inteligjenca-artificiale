@@ -1,0 +1,17 @@
+scenario,algorithm,depth,nodes_explored,time_ms,best_move,eval_score,principal_variation
+white,minimax,1,9,3.072,Qxd5,940,Qxd5
+white,alphabeta,1,9,2.64,Qxd5,940,Qxd5
+white,minimax,2,214,36.923,Qxd5,902,Qxd5 Kf6
+white,alphabeta,2,25,5.502,Qxd5,902,Qxd5 Kf6
+white,minimax,3,4547,841.588,Qxd5,1015,Qxd5 Kg8 Qxf7+
+white,alphabeta,3,146,28.568,Qxd5,1015,Qxd5 Kg8 Qxf7+
+white,minimax,4,109986,31431.54,Qxd5,966,Qxd5 f5 Kf3 Kf6
+white,alphabeta,4,600,126.137,Qxd5,966,Qxd5 f5 Kf3 Kf6
+black,minimax,1,29,8.215,Qxf3+,-910,Qxf3+
+black,alphabeta,1,29,8.207,Qxf3+,-910,Qxf3+
+black,minimax,2,508,145.09,Qxd4,-10,Qxd4 Qxf7+
+black,alphabeta,2,88,20.158,Qxd4,-10,Qxd4 Qxf7+
+black,minimax,3,12720,3620.013,Qxd4,-220,Qxd4 Kg3 Qxf2+
+black,alphabeta,3,645,163.8,Qxd4,-220,Qxd4 Kg3 Qxf2+
+black,minimax,4,289748,70461.601,Qxd4,-102,Qxd4 Qc6 Qg4+ Kf1
+black,alphabeta,4,2643,366.888,Qxd4,-102,Qxd4 Qc6 Qg4+ Kf1
