@@ -17,7 +17,7 @@ Detyra:
     - Krahasohet performanca MiniMax vs Alpha-Beta Pruning.
 
 Perdorimi:
-    python chess_minimax.py                          # bechmark i plote (depth 1-4, te dy algoritmet, te dy skenaret) + grafik
+    python chess_minimax.py                          # benchmark i plote (depth 1-4, te dy algoritmet, te dy skenaret) + grafik
     python chess_minimax.py --board                  # shfaq vetem pozicionin fillestar ne tabele
     python chess_minimax.py --scenario white --depth 3 --algo alphabeta   # nje kerkim i vetem
     python chess_minimax.py --scenario black --depth 4 --algo minimax

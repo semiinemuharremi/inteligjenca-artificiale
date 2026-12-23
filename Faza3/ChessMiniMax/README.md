@@ -54,10 +54,10 @@ python chess_minimax.py --board
 
 E njëjta renditje figurash analizohet nën dy skenarë, duke ndryshuar vetëm fushën "radha për të lëvizur" (*side to move*) në FEN:
 
-| Skenari | FEN | Lojtari maksimizues |
+| Skenari | FEN | Kush e nis kërkimin |
 |---|---|---|
-| **White to Move** | `... w - - 0 1` | Bardhi (maximizing), Zezi minimizing |
-| **Black to Move** | `... b - - 0 1` | Zezi (maximizing), Bardhi minimizing |
+| **White to Move** | `... w - - 0 1` | Bardhi (maximizing) nis kërkimin, Zezi minimizing |
+| **Black to Move** | `... b - - 0 1` | Zezi (minimizing) nis kërkimin, Bardhi maximizing |
 
 Në implementim, `board.turn == chess.WHITE` përcakton nëse niset kërkimi si "maximizing" (Bardhi) apo "minimizing" (Zezi), dhe kjo alternohet në çdo nivel (*ply*) të pemës së kërkimit, siç kërkohet nga MiniMax.
 
@@ -205,7 +205,7 @@ Grafiku krahasues (`results/performance_chart.png`) tregon vizualisht rritjen ek
 1. **Konsistenca e rezultateve:** Në çdo kombinim depth/skenar, MiniMax dhe Alpha-Beta Pruning japin **saktësisht të njëjtin Evaluation Score dhe Best Move** (verifikuar automatikisht nga `verify_consistency()` në kod — të gjitha 8 testet kaluan). Kjo vërteton teorikisht dhe eksperimentalisht se Alpha-Beta Pruning **nuk e ndryshon rezultatin optimal** të kërkimit, thjesht e arrin atë me më pak punë.
 2. **Reduktimi i nyjeve rritet me thellësinë:** Në depth 1 nuk ka krasitje të dukshme (të dy algoritmet eksplorojnë të njëjtin numër nyjesh), sepse nuk ka ende dy nivele për t'u krahasuar. Nga depth 2 e tutje, përfitimi rritet shpejt: në depth 4 (White), Alpha-Beta eksploron vetëm **600** nga **109986** nyje — reduktim prej **99.5%**.
 3. **Ndikimi i thellësisë te koha e ekzekutimit:** Pa krasitje, koha rritet në mënyrë eksponenciale me thellësinë (nga 3ms në depth 1 deri në ~31s në depth 4 për White, dhe ~70s për Black në depth 4). Me Alpha-Beta, koha mbetet e kontrollueshme (126ms dhe përkatësisht 367ms në depth 4), duke bërë të mundur kërkim në thellësi më të mëdha brenda të njëjtit kufi kohor.
-4. **Dallimi White vs Black:** Skenari "Black to Move" ka numër më të madh nyjesh se "White to Move" në të njëjtën thellësi (p.sh. depth 4: 289748 vs 109986 për MiniMax). Kjo lidhet me numrin më të madh të lëvizjeve legale të disponueshme për mbretëreshën dhe mbretin e Zi në pozicionet që lindin nga ky skenar specifik, pra një dallim real strukturor i pemës së kërkimit, jo gabim implementimi.
+4. **Dallimi White vs Black:** Skenari "Black to Move" ka numër më të madh nyjesh se "White to Move" në të njëjtën thellësi (p.sh. depth 4: 289748 vs 109986 për MiniMax). Arsyeja është gozhdimi (*pin*): mbretëresha e bardhë në f3 nuk mund të largohet nga diagonalja d5–g2, sepse mbreti në g2 do të mbetej në shah. Prandaj Bardhi ka vetëm 8 lëvizje legale në pozicionin fillestar, kurse Ziu ka 28.
 5. **Roli i move ordering:** Renditja MVV-LVA (kapjet e para) rrit efektivitetin e Alpha-Beta Pruning, sepse gjetja e shpejtë e një lëvizje "të mirë" në fillim të degës lejon krasitje më të hershme të degëve të tjera.
 
 ## 15. Përfundimi
