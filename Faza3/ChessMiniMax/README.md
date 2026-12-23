@@ -13,7 +13,7 @@ Qëllimi i kësaj detyre është implementimi i algoritmit **MiniMax**, së bash
 
 ## 2. Përshkrimi i Problemit
 
-Shahu modelohet si një **lojë me shumë zero (zero-sum game)** me informacion të plotë ndërmjet dy lojtarëve, Bardhi (*maximizing player*) dhe Zezi (*minimizing player*). Në çdo moment lojtari në radhë zgjedh lëvizjen që i jep vlerën më të mirë të mundshme, duke supozuar se kundërshtari do të luajë po ashtu në mënyrë optimale kundër tij. Kjo është pikërisht ideja e algoritmit **MiniMax**.
+Shahu modelohet si një **lojë me shumë zero (zero-sum game)** me informacion të plotë ndërmjet dy lojtarëve,I Bardhi (*maximizing player*) dhe I Zivi (*minimizing player*). Në çdo moment lojtari në radhë zgjedh lëvizjen që i jep vlerën më të mirë të mundshme, duke supozuar se kundërshtari do të luajë po ashtu në mënyrë optimale kundër tij. Kjo është pikërisht ideja e algoritmit **MiniMax**.
 
 Meqë numri i lëvizjeve të mundshme rritet eksponencialisht me thellësinë e kërkimit, përdoret optimizimi **Alpha-Beta Pruning**, i cili "pret" (eliminon) degët e pemës së kërkimit që nuk mund të ndikojnë në vendimin final, duke ruajtur saktësisht të njëjtin rezultat si MiniMax, por me shumë më pak nyje të eksploruara.
 
@@ -29,8 +29,8 @@ Figurat në tabelë:
 
 | Lojtari | Figurat |
 |---|---|
-| **Bardhi** | Mbret (Kg2), Mbretëreshë (Qf3), Pe (Pd4, Pf2) |
-| **Zezi** | Mbret (Kg7), Mbretëreshë (Qd5), Pe (pf7, pg6) |
+| **I Bardhi** | Mbret (Kg2), Mbretëreshë (Qf3), Pe (Pd4, Pf2) |
+| **I Zivi** | Mbret (Kg7), Mbretëreshë (Qd5), Pe (pf7, pg6) |
 
 ```
 8 . . . . . . . .
@@ -56,10 +56,10 @@ E njëjta renditje figurash analizohet nën dy skenarë, duke ndryshuar vetëm f
 
 | Skenari | FEN | Kush e nis kërkimin |
 |---|---|---|
-| **White to Move** | `... w - - 0 1` | Bardhi (maximizing) nis kërkimin, Zezi minimizing |
-| **Black to Move** | `... b - - 0 1` | Zezi (minimizing) nis kërkimin, Bardhi maximizing |
+| **White to Move** | `... w - - 0 1` | I Bardhi (maximizing) nis kërkimin, I Zivi minimizing |
+| **Black to Move** | `... b - - 0 1` | I Zivi (minimizing) nis kërkimin, Bardhi maximizing |
 
-Në implementim, `board.turn == chess.WHITE` përcakton nëse niset kërkimi si "maximizing" (Bardhi) apo "minimizing" (Zezi), dhe kjo alternohet në çdo nivel (*ply*) të pemës së kërkimit, siç kërkohet nga MiniMax.
+Në implementim, `board.turn == chess.WHITE` përcakton nëse niset kërkimi si "maximizing" (Bardhi) apo "minimizing" (Zivi), dhe kjo alternohet në çdo nivel (*ply*) të pemës së kërkimit, siç kërkohet nga MiniMax.
 
 ## 5. Struktura e Implementimit
 
@@ -103,7 +103,7 @@ E rëndësishme: **Alpha-Beta Pruning nuk ndryshon rezultatin**, vetëm redukton
 
 ## 8. Funksioni i Vlerësimit (Evaluation Function)
 
-Funksioni `evaluate(board)` kthen një vlerë numerike nga **perspektiva e Bardhit**: vlerë pozitive favorizon Bardhin, vlerë negative favorizon Zezin. Katër elementet e kërkuara:
+Funksioni `evaluate(board)` kthen një vlerë numerike nga **perspektiva e te Bardhit**: vlerë pozitive favorizon Bardhin, vlerë negative favorizon Zezin. Katër elementet e kërkuara:
 
 ### 8.1 Vlera Materiale e Figurave
 
